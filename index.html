@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TechVerse Nexus | Professional Developer Platform</title>
+
+<!-- GOOGLE FONT -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+:root{
+    --primary:#2563eb;
+    --secondary:#0f172a;
+    --dark:#020617;
+    --light:#f8fafc;
+    --gray:#64748b;
+    --white:#ffffff;
+    --card:#ffffff;
+    --shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--light);
+    color:var(--secondary);
+    overflow-x:hidden;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:var(--primary);
+    border-radius:20px;
+}
+
+/* HEADER */
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+    background:rgba(2,6,23,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.navbar{
+    width:90%;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 0;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:800;
+    color:var(--white);
+}
+
+.logo span{
+    color:var(--primary);
+}
+
+.nav-links{
+    list-style:none;
+    display:flex;
+    flex-wrap:wrap;
+}
+
+.nav-links li{
+    margin-left:20px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--white);
+    font-size:14px;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#60a5fa;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:120px 10%;
+    background:
+    linear-gradient(to right,
+    rgba(2,6,23,0.85),
+    rgba(15,23,42,0.85)),
+    url('https://images.unsplash.com/photo-1515879218367-8466d910aaa4')
+    center/cover no-repeat;
+    color:var(--white);
+}
+
+.hero-content{
+    max-width:950px;
+}
+
+.hero-content h1{
+    font-size:75px;
+    line-height:1.1;
+    margin-bottom:25px;
+    font-weight:800;
+}
+
+.hero-content p{
+    font-size:20px;
+    line-height:1.9;
+    color:#cbd5e1;
+}
+
+.hero-buttons{
+    margin-top:40px;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 35px;
+    margin:10px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn-primary{
+    background:var(--primary);
+    color:var(--white);
+}
+
+.btn-primary:hover{
+    background:#1d4ed8;
+    transform:translateY(-4px);
+}
+
+.btn-outline{
+    border:2px solid white;
+    color:white;
+}
+
+.btn-outline:hover{
+    background:white;
+    color:black;
+}
+
+/* GENERAL */
+
+section{
+    padding:110px 10%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.section-title h2{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+.section-title p{
+    color:var(--gray);
+    font-size:17px;
+}
+
+/* GRID */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+/* CARDS */
+
+.card{
+    background:var(--card);
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    transition:0.4s;
+    border:1px solid #e2e8f0;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:30px;
+}
+
+.card-content i{
+    font-size:40px;
+    color:var(--primary);
+    margin-bottom:20px;
+}
+
+.card-content h3{
+    margin-bottom:15px;
+    font-size:24px;
+}
+
+.card-content p{
+    color:var(--gray);
+    line-height:1.8;
+}
+
+/* STATS */
+
+.stats{
+    background:linear-gradient(to right,#0f172a,#1e3a8a);
+    color:white;
+    border-radius:30px;
+    margin:0 10%;
+    padding:70px;
+}
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:30px;
+    text-align:center;
+}
+
+.stat h3{
+    font-size:55px;
+    color:#60a5fa;
+}
+
+.stat p{
+    margin-top:10px;
+    font-size:18px;
+}
+
+/* VIDEO */
+
+.video-box{
+    text-align:center;
+}
+
+.video-box iframe{
+    width:100%;
+    max-width:1100px;
+    height:550px;
+    border:none;
+    border-radius:25px;
+    box-shadow:var(--shadow);
+}
+
+/* CONTACT */
+
+.contact-container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+.contact-info{
+    background:linear-gradient(to bottom right,#2563eb,#1e40af);
+    color:white;
+    padding:50px;
+    border-radius:25px;
+    box-shadow:var(--shadow);
+}
+
+.contact-info h3{
+    font-size:35px;
+    margin-bottom:20px;
+}
+
+.contact-info p{
+    line-height:1.9;
+    color:#dbeafe;
+}
+
+.contact-form{
+    background:white;
+    padding:50px;
+    border-radius:25px;
+    box-shadow:var(--shadow);
+}
+
+.contact-form input,
+.contact-form textarea{
+    width:100%;
+    padding:16px;
+    margin-bottom:20px;
+    border:1px solid #cbd5e1;
+    border-radius:12px;
+    font-size:15px;
+    outline:none;
+}
+
+.contact-form button{
+    width:100%;
+    padding:16px;
+    border:none;
+    background:var(--primary);
+    color:white;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.contact-form button:hover{
+    background:#1d4ed8;
+}
+
+/* FAQ */
+
+.faq-box{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    margin-bottom:20px;
+    box-shadow:var(--shadow);
+}
+
+.faq-box h3{
+    margin-bottom:10px;
+}
+
+/* FOOTER */
+
+footer{
+    background:var(--dark);
+    color:white;
+    text-align:center;
+    padding:70px 20px;
+}
+
+footer h2{
+    font-size:35px;
+    margin-bottom:15px;
+}
+
+footer p{
+    color:#94a3b8;
+}
+
+.social-icons{
+    margin:30px 0;
+}
+
+.social-icons i{
+    font-size:22px;
+    margin:0 12px;
+    color:white;
+    transition:0.3s;
+    cursor:pointer;
+}
+
+.social-icons i:hover{
+    color:#60a5fa;
+    transform:translateY(-3px);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+    .hero-content h1{
+        font-size:50px;
+    }
+
+    .contact-container{
+        grid-template-columns:1fr;
+    }
+
+    .nav-links{
+        display:none;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+<div class="navbar">
+
+<div class="logo">TechVerse<span>Nexus</span></div>
+
+<ul class="nav-links">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#portfolio">Portfolio</a></li>
+<li><a href="#courses">Courses</a></li>
+<li><a href="#blog">Blog</a></li>
+<li><a href="#videos">Videos</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#developers">Developers</a></li>
+<li><a href="#support">Support</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</div>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<h1>
+Building Modern Digital Experiences For The Future
+</h1>
+
+<p>
+TechVerse Nexus is a professional developer platform focused on
+software engineering, web technologies, artificial intelligence,
+cloud systems, cybersecurity, and innovative digital solutions
+for businesses and organizations worldwide.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#services" class="btn btn-primary">
+Explore Services
+</a>
+
+<a href="#contact" class="btn btn-outline">
+Get Started
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="section-title">
+
+<h2>About Our Company</h2>
+
+<p>
+Professional software engineering and digital transformation solutions
+</p>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085">
+
+<div class="card-content">
+
+<i class="fa-solid fa-code"></i>
+
+<h3>Web Engineering</h3>
+
+<p>
+We develop responsive and enterprise-level web applications
+using modern frontend and backend technologies.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3">
+
+<div class="card-content">
+
+<i class="fa-solid fa-brain"></i>
+
+<h3>Artificial Intelligence</h3>
+
+<p>
+AI-powered systems, automation tools, machine learning,
+and smart business technologies.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c">
+
+<div class="card-content">
+
+<i class="fa-solid fa-server"></i>
+
+<h3>Cloud Infrastructure</h3>
+
+<p>
+Scalable cloud computing systems and secure infrastructure
+for modern businesses and enterprises.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section id="services">
+
+<div class="section-title">
+
+<h2>Professional Services</h2>
+
+<p>
+High-quality technology services and development solutions
+</p>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<div class="card-content">
+
+<i class="fa-solid fa-laptop-code"></i>
+
+<h3>Frontend Development</h3>
+
+<p>
+Modern responsive interfaces using HTML, CSS, JavaScript,
+React, and UI frameworks.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-content">
+
+<i class="fa-solid fa-database"></i>
+
+<h3>Backend Systems</h3>
+
+<p>
+Powerful server-side systems, APIs, and database integration
+for enterprise solutions.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-content">
+
+<i class="fa-solid fa-mobile-screen-button"></i>
+
+<h3>Mobile Applications</h3>
+
+<p>
+Cross-platform Android and iOS mobile application development.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-content">
+
+<i class="fa-solid fa-shield-halved"></i>
+
+<h3>Cyber Security</h3>
+
+<p>
+Advanced protection against digital threats and vulnerabilities.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- STATS -->
+
+<section class="stats">
+
+<div class="stats-grid">
+
+<div class="stat">
+<h3>250+</h3>
+<p>Completed Projects</p>
+</div>
+
+<div class="stat">
+<h3>120+</h3>
+<p>Global Clients</p>
+</div>
+
+<div class="stat">
+<h3>99%</h3>
+<p>Client Satisfaction</p>
+</div>
+
+<div class="stat">
+<h3>24/7</h3>
+<p>Technical Support</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- PORTFOLIO -->
+
+<section id="portfolio">
+
+<div class="section-title">
+
+<h2>Featured Portfolio</h2>
+
+<p>
+Professional systems and enterprise-level applications
+</p>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1522199755839-a2bacb67c546">
+
+<div class="card-content">
+
+<h3>Corporate Management System</h3>
+
+<p>
+Enterprise-grade management platform for modern organizations.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6">
+
+<div class="card-content">
+
+<h3>E-Commerce Platform</h3>
+
+<p>
+Modern online shopping system with payment integration.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c">
+
+<div class="card-content">
+
+<h3>AI Analytics Dashboard</h3>
+
+<p>
+Real-time data monitoring and artificial intelligence solutions.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- COURSES -->
+
+<section id="courses">
+
+<div class="section-title">
+
+<h2>Developer Courses</h2>
+
+<p>
+Professional training and modern technology education
+</p>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<div class="card-content">
+
+<i class="fa-brands fa-html5"></i>
+
+<h3>Frontend Mastery</h3>
+
+<p>
+Learn HTML5, CSS3, JavaScript, and responsive web design.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-content">
+
+<i class="fa-brands fa-java"></i>
+
+<h3>Java Development</h3>
+
+<p>
+Object-oriented programming and enterprise Java systems.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-content">
+
+<i class="fa-solid fa-robot"></i>
+
+<h3>AI Engineering</h3>
+
+<p>
+Machine learning, automation, and artificial intelligence.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- BLOG -->
+
+<section id="blog">
+
+<div class="section-title">
+
+<h2>Technology Insights</h2>
+
+<p>
+Latest innovations and software engineering trends
+</p>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<div class="card-content">
+
+<h3>The Future of Artificial Intelligence</h3>
+
+<p>
+How AI technologies are transforming industries worldwide.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-content">
+
+<h3>Cloud Computing Evolution</h3>
+
+<p>
+Scalable cloud technologies and infrastructure modernization.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-content">
+
+<h3>Cybersecurity in 2026</h3>
+
+<p>
+Protecting organizations against modern digital threats.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- VIDEO -->
+
+<section id="videos">
+
+<div class="section-title">
+
+<h2>Featured Technology Video</h2>
+
+<p>
+Learn and explore modern development technologies
+</p>
+
+</div>
+
+<div class="video-box">
+
+<iframe
+src="https://www.youtube.com/watch?v=YFGNXpErBoY"
+allowfullscreen>
+</iframe>
+
+</div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+<div class="section-title">
+
+<h2>Research & Innovation</h2>
+
+<p>
+Advanced projects and intelligent development systems
+</p>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<div class="card-content">
+
+<i class="fa-solid fa-microchip"></i>
+
+<h3>Smart AI Assistant</h3>
+
+<p>
+Natural language processing and intelligent automation systems.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-content">
+
+<i class="fa-solid fa-heart-pulse"></i>
+
+<h3>Healthcare Monitoring</h3>
+
+<p>
+Digital healthcare analytics and patient monitoring systems.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-content">
+
+<i class="fa-solid fa-city"></i>
+
+<h3>Smart City Platform</h3>
+
+<p>
+IoT-powered urban infrastructure and automation technologies.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- DEVELOPERS -->
+
+<section id="developers">
+
+<div class="section-title">
+
+<h2>Professional Developers</h2>
+
+<p>
+Highly skilled engineers and technology specialists
+</p>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<div class="card-content">
+
+<i class="fa-solid fa-display"></i>
+
+<h3>Frontend Engineers</h3>
+
+<p>
+Modern UI/UX and interactive digital experience specialists.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-content">
+
+<i class="fa-solid fa-gears"></i>
+
+<h3>Backend Developers</h3>
+
+<p>
+Server architecture, APIs, and enterprise infrastructure experts.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-content">
+
+<i class="fa-solid fa-brain"></i>
+
+<h3>AI Specialists</h3>
+
+<p>
+Machine learning engineers and intelligent automation developers.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SUPPORT -->
+
+<section id="support">
+
+<div class="section-title">
+
+<h2>Client Support</h2>
+
+<p>
+Reliable and professional technical support solutions
+</p>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<div class="card-content">
+
+<i class="fa-solid fa-headset"></i>
+
+<h3>24/7 Support</h3>
+
+<p>
+Continuous customer assistance and technical troubleshooting.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-content">
+
+<i class="fa-solid fa-comments"></i>
+
+<h3>Live Assistance</h3>
+
+<p>
+Real-time communication with professional support specialists.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-content">
+
+<i class="fa-solid fa-book"></i>
+
+<h3>Documentation</h3>
+
+<p>
+Technical manuals, user guides, and software documentation.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FAQ -->
+
+<section id="faq">
+
+<div class="section-title">
+
+<h2>Frequently Asked Questions</h2>
+
+<p>
+Common questions regarding our services and solutions
+</p>
+
+</div>
+
+<div class="faq-box">
+<h3>What technologies do you use?</h3>
+<p>
+We use modern technologies such as HTML, CSS, JavaScript,
+React, Java, Python, AI frameworks, and cloud systems.
+</p>
+</div>
+
+<div class="faq-box">
+<h3>Do you provide enterprise solutions?</h3>
+<p>
+Yes, we build scalable enterprise-grade systems and applications.
+</p>
+</div>
+
+<div class="faq-box">
+<h3>Is technical support available?</h3>
+<p>
+Yes, our professional support team is available 24/7.
+</p>
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<div class="section-title">
+
+<h2>Contact Our Team</h2>
+
+<p>
+Connect with professional developers and technology specialists
+</p>
+
+</div>
+
+<div class="contact-container">
+
+<div class="contact-info">
+
+<h3>Let's Build Something Amazing</h3>
+
+<p>
+We help businesses and organizations transform digitally
+through innovative software engineering and professional
+technology services.
+</p>
+
+<br>
+
+<p>
+📍 Quezon City, Philippines
+</p>
+
+<p>
+📧 techverse@email.com
+</p>
+
+<p>
+📞 +63 912 345 6789
+</p>
+
+</div>
+
+<div class="contact-form">
+
+<input type="text" placeholder="Full Name">
+
+<input type="email" placeholder="Email Address">
+
+<textarea rows="7" placeholder="Write your message"></textarea>
+
+<button onclick="sendMessage()">
+Send Message
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h2>TechVerse Nexus</h2>
+
+<p>
+Professional Software Engineering & Digital Innovation Platform
+</p>
+
+<div class="social-icons">
+
+<i class="fa-brands fa-facebook"></i>
+<i class="fa-brands fa-instagram"></i>
+<i class="fa-brands fa-linkedin"></i>
+<i class="fa-brands fa-github"></i>
+<i class="fa-brands fa-twitter"></i>
+
+</div>
+
+<p>
+© 2026 TechVerse Nexus. All Rights Reserved.
+</p>
+
+</footer>
+
+<script>
+
+function sendMessage(){
+    alert("Message Sent Successfully!");
+}
+
+</script>
+
+</body>
+</html>
